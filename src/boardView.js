@@ -24,7 +24,8 @@ export function createBoard(
     game,
     turnCounter,
     targetBoard = null,
-    gameStatus
+    gameStatus,
+    onRestart
 ) {
     const playerSection = document.createElement('section');
 
@@ -119,7 +120,7 @@ export function createBoard(
                     } else {
                         gameStatus.textContent = 'ENEMY TURN: WAIT FOR YOUR TURN';
 
-                        playAITurn(game, targetBoard, turnCounter, gameStatus);
+                        playAITurn(game, targetBoard, turnCounter, gameStatus, onRestart);
                     }
                     if (hit === "sunk") {
                         const sunkShip =
@@ -173,7 +174,7 @@ export function createBoard(
                         gamePhase = 'game-over';
                         playGameOverSound(game, winner);
 
-                        const gameOverModal = createGameOverModal(game, winner);
+                        const gameOverModal = createGameOverModal(game, winner, onRestart);
                         document.body.appendChild(gameOverModal);
                     }
                 }
@@ -192,7 +193,7 @@ export function createBoard(
     return playerSection;
 }
 
-function playAITurn(game, targetBoard, turnCounter, gameStatus) {
+function playAITurn(game, targetBoard, turnCounter, gameStatus, onRestart) {
     setTimeout(() => {
         const aiAttack = game.playAITurn();
 
@@ -223,13 +224,13 @@ function playAITurn(game, targetBoard, turnCounter, gameStatus) {
             gamePhase = 'game-over';
             const winner = game.getWinner();
             playGameOverSound(game, winner);
-            const gameOverModal = createGameOverModal(game, winner);
+            const gameOverModal = createGameOverModal(game, winner, onRestart);
             document.body.appendChild(gameOverModal);
             return;
         }
 
         if (aiAttack.result) {
-            playAITurn(game, targetBoard, turnCounter, gameStatus);
+            playAITurn(game, targetBoard, turnCounter, gameStatus, onRestart);
         } else {
             gameStatus.textContent = 'YOUR TURN: ATTACK THE ENEMY FLEET';
         }

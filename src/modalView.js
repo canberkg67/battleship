@@ -60,7 +60,7 @@ export function createIntroModal(onStart) {
     return overlay;
 }
 
-export function createGameOverModal(game, winner) {
+export function createGameOverModal(game, winner, onPlayAgain) {
     const overlay = document.createElement('div');
     overlay.classList.add('game-over-overlay');
 
@@ -101,10 +101,18 @@ export function createGameOverModal(game, winner) {
         message.textContent = 'Your fleet has been destroyed.';
     }
 
+    const playAgainButton = document.createElement('button');
+    playAgainButton.textContent = 'PLAY AGAIN';
+    playAgainButton.addEventListener('click', () => {
+        overlay.remove();
+        onPlayAgain();
+    });
+
     modal.appendChild(resultImage);
     modal.appendChild(title);
     modal.appendChild(quote);
     modal.appendChild(message);
+    modal.appendChild(playAgainButton);
     overlay.appendChild(modal);
 
     return overlay;
