@@ -47,6 +47,91 @@ export function createBoard(
     const board = document.createElement('div');
     board.classList.add('board');
 
+    let hoveredCoordinates = null;
+    let previewCells = [];
+
+    function clearShipPreview() {
+        previewCells.forEach((previewCell) => {
+            previewCell.classList.remove('ship-preview', 'ship-preview-invalid');
+        });
+        previewCells = [];
+    }
+
+    function updateShipPreview(coordinates) {
+        clearShipPreview();
+
+        const selectedShip = shipSelector.selection.ship;
+        if (
+            gamePhase !== 'placement' ||
+            player !== game.player1 ||
+            !selectedShip
+        ) {
+            return;
+        }
+
+        const [startRow, startCol] = coordinates;
+        const isHorizontal = orientationSelector.orientation.value === 'horizontal';
+        const shipCoordinates = Array.from(
+            { length: selectedShip.length },
+            (_, index) => [
+                startRow + (isHorizontal ? 0 : index),
+                startCol + (isHorizontal ? index : 0)
+            ]
+        );
+        const isValid = shipCoordinates.every(([row, col]) =>
+            row >= 0 &&
+            row < 10 &&
+            col >= 0 &&
+            col < 10 &&
+            player.gameboard.board[row][col] === null
+        );
+
+        shipCoordinates.forEach(([row, col]) => {
+            if (row < 0 || row >= 10 || col < 0 || col >= 10) {
+                return;
+            }
+
+            const previewCell = board.children[row * 10 + col];
+            previewCell.classList.add('ship-preview');
+
+            if (!isValid) {
+                previewCell.classList.add('ship-preview-invalid');
+            }
+
+            previewCells.push(previewCell);
+        });
+    }
+
+    board.addEventListener('pointermove', (event) => {
+        const cell = event.target.closest('.cell');
+        if (!cell) {
+            return;
+        }
+
+        hoveredCoordinates = [
+            Number(cell.dataset.row),
+            Number(cell.dataset.col)
+        ];
+        updateShipPreview(hoveredCoordinates);
+    });
+
+    board.addEventListener('pointerleave', () => {
+        hoveredCoordinates = null;
+        clearShipPreview();
+    });
+
+    shipSelector.element.addEventListener('click', () => {
+        if (hoveredCoordinates) {
+            updateShipPreview(hoveredCoordinates);
+        }
+    });
+
+    orientationSelector.element.addEventListener('click', () => {
+        if (hoveredCoordinates) {
+            updateShipPreview(hoveredCoordinates);
+        }
+    });
+
     for (let row = 0; row < 10; row++) {
         for (let col = 0; col < 10; col++) {
             const cell = document.createElement('div');
@@ -82,6 +167,7 @@ export function createBoard(
                         }
 
                         shipSelector.clearSelection();
+                        clearShipPreview();
                         renderShips(player, board);
                         if (game.player1.availableShips.length === 0) {
                             gamePhase = 'battle';

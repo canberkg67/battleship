@@ -104,6 +104,16 @@ body {
     border: 2px solid #2a4d6f;
 }
 
+.ship-preview {
+    background-color: #263238;
+    border: 2px solid #2a4d6f;
+}
+
+.ship-preview-invalid {
+    background-color: rgba(185, 65, 65, 0.8);
+    border-color: #ffb1b1;
+}
+
 .ship-sunk {
     background-color: rgba(38, 50, 56, 0);
     border: 2px solid rgba(42, 77, 111, 0);
