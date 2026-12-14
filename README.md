@@ -8,56 +8,54 @@ This project focuses on OOP, TDD, ES Modules and DOM manipulation.
 
 ## Features
 
-- User place ships on a gameboard
-- Sound for placing ships
-- Enemy automatically places ships
-- User and enemy attack each others board
-- Hits and missed attacks are tracked
-- Hit and miss sound for attacks
+- Player places ships on a gameboard
+- Enemy AI places ships automatically after the player places ships
+- Live preview of ships during the placement phase
+- The player and enemy attack each other's boards
+- Hits and misses are tracked
 - Sunk ships are detected
-- Sound for sinking
-- Styling for hit,miss and sunk ships
+- Audio for various in-game actions
+- Different styles for hits, misses, and sunk ships
 - Game finishes when all ships have been sunk
 - Scoreboard tracks victories and defeats using local storage
-- Different music for battle,winning and losing
-- Enemy AI targets nearby cells if it hits a cell
-- Enemy AI can figure out whether a ship is vertical or horizontal
-- Enemy AI does not attack cells that are impossible to have ship
+- Different music for winning, losing and battles
+- The enemy AI targets nearby cells after scoring a hit
+- The enemy AI determines whether a ship is vertical or horizontal
+- The enemy AI avoids cells whose adjacent cells have all been missed or are outside the board
 
 ## Technologies
 
 - **JavaScript**
-- **JS Classes**
+- **JavaScript classes**
 - **ES Modules**
 - **Jest** — for testing
-- **Babel** — allows Jest to work with ES Modules
+- **Babel** — allows Jest to work with ES modules
 - **HTML5**
 - **CSS3**
 
 ## Testing
 
-The game logic is developed using Test-Driven Development (TDD).
+The game logic was developed using Test-Driven Development (TDD).
 
-Jest is used to test the Classes that are core game logic, including:
+Jest is used to test the classes that implement the core game logic, as well as scoreboard storage:
 
 - `Ship`
 - `Gameboard`
 - `Player`
 - `Game`
-- `Player`
 
 DOM manipulation and UI behavior are kept separate from the core game logic and are not covered by the unit tests.
 
 ## Audio and Font
 
-Sounds and music are license free audio files from Pixabay.
-Barlow Condensed font is self hosted in the project via `@fontface`.
+The sound effects and music are license-free audio files from Pixabay.
+The Barlow Condensed font is self-hosted and loaded using `@font-face`.
 
 ## Project Structure
 
-- Project `root` contains main files like index.html,style.css ...
-- `src` folder contains Classes such as Game,Player,Gameboard etc and dom files.
-- `tests` folder contains jest files to test related Classes.
-- `fonts` folder in src contains font files.
-- `images` folder contains images like background.
-- `audio` folder contains music and sound files.
+- The project root contains main files such as `index.html` and `style.css`.
+- The `src` folder contains classes such as `Game`, `Player` and `Gameboard`, along with DOM-related files.
+- The `tests` folder contains Jest tests for the project's classes.
+- The `src/fonts` folder contains font files.
+- The `images` folder contains image assets.
+- The `audio` folder contains music and sound effects.
