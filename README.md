@@ -18,6 +18,7 @@ This project focuses on OOP, TDD, ES Modules and DOM manipulation.
 - Sound for sinking
 - Styling for hit,miss and sunk ships
 - Game finishes when all ships have been sunk
+- Scoreboard tracks victories and defeats using local storage
 - Different music for battle,winning and losing
 - Enemy AI targets nearby cells if it hits a cell
 - Enemy AI can figure out whether a ship is vertical or horizontal

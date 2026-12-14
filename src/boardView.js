@@ -25,7 +25,8 @@ export function createBoard(
     turnCounter,
     targetBoard = null,
     gameStatus,
-    onRestart
+    onRestart,
+    onGameOver
 ) {
     const playerSection = document.createElement('section');
 
@@ -120,7 +121,14 @@ export function createBoard(
                     } else {
                         gameStatus.textContent = 'ENEMY TURN: WAIT FOR YOUR TURN';
 
-                        playAITurn(game, targetBoard, turnCounter, gameStatus, onRestart);
+                        playAITurn(
+                            game,
+                            targetBoard,
+                            turnCounter,
+                            gameStatus,
+                            onRestart,
+                            onGameOver
+                        );
                     }
                     if (hit === "sunk") {
                         const sunkShip =
@@ -173,6 +181,7 @@ export function createBoard(
 
                         gamePhase = 'game-over';
                         playGameOverSound(game, winner);
+                        onGameOver(winner);
 
                         const gameOverModal = createGameOverModal(game, winner, onRestart);
                         document.body.appendChild(gameOverModal);
@@ -193,7 +202,7 @@ export function createBoard(
     return playerSection;
 }
 
-function playAITurn(game, targetBoard, turnCounter, gameStatus, onRestart) {
+function playAITurn(game, targetBoard, turnCounter, gameStatus, onRestart, onGameOver) {
     setTimeout(() => {
         const aiAttack = game.playAITurn();
 
@@ -224,13 +233,14 @@ function playAITurn(game, targetBoard, turnCounter, gameStatus, onRestart) {
             gamePhase = 'game-over';
             const winner = game.getWinner();
             playGameOverSound(game, winner);
+            onGameOver(winner);
             const gameOverModal = createGameOverModal(game, winner, onRestart);
             document.body.appendChild(gameOverModal);
             return;
         }
 
         if (aiAttack.result) {
-            playAITurn(game, targetBoard, turnCounter, gameStatus, onRestart);
+            playAITurn(game, targetBoard, turnCounter, gameStatus, onRestart, onGameOver);
         } else {
             gameStatus.textContent = 'YOUR TURN: ATTACK THE ENEMY FLEET';
         }

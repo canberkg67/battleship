@@ -5,6 +5,7 @@ import {
 } from './boardView.js';
 import { createGameStatus } from './statusView.js';
 import { createIntroModal } from './modalView.js';
+import { createScoreboard } from './scoreboard.js';
 
 const gameContainer = document.getElementById('game-container');
 
@@ -22,7 +23,16 @@ export function renderGame(
 
     const gameStatusElement = createGameStatus(game);
 
+    const scoreboard = createScoreboard();
     const fleetInfo = createFleetInfo(game.player1);
+    const fleetSidebar = document.createElement('aside');
+    fleetSidebar.classList.add('fleet-sidebar');
+    fleetSidebar.appendChild(scoreboard.element);
+    fleetSidebar.appendChild(fleetInfo);
+
+    const onGameOver = (winner) => {
+        scoreboard.recordResult(winner === game.player1);
+    };
 
     const player1Board = createBoard(
         game.player1,
@@ -30,7 +40,8 @@ export function renderGame(
         gameStatusElement.turnCounter,
         null,
         gameStatusElement.gameStatus,
-        onRestart
+        onRestart,
+        onGameOver
     );
     const player2Board = createBoard(
         game.player2,
@@ -38,14 +49,15 @@ export function renderGame(
         gameStatusElement.turnCounter,
         player1Board.board,
         gameStatusElement.gameStatus,
-        onRestart
+        onRestart,
+        onGameOver
     );
 
     gameContainerParent.insertBefore(
         gameStatusElement.element,
         gameContainer
     );
-    gameContainer.appendChild(fleetInfo);
+    gameContainer.appendChild(fleetSidebar);
     gameContainer.appendChild(player1Board);
     gameContainer.appendChild(player2Board);
 
