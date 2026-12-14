@@ -192,6 +192,8 @@ button:active {
 .music-player {
     display: flex;
     justify-content: center;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 20px;
 }
 
@@ -202,8 +204,47 @@ button:active {
 }
 
 .music-player audio {
-    width: min(350px, 100%);
-    height: 30px;
+    display: none;
+}
+
+.music-control {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    color: #e8f2f7;
+    background-color: rgba(30, 100, 140, 0.7);
+    border: 1px solid #6f94aa;
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.1s ease;
+}
+
+.music-control svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.music-control .pause-icon,
+.music-control .muted-icon,
+.music-player.is-playing .play-icon,
+.music-player.is-muted .sound-icon {
+    display: none;
+}
+
+.music-player.is-playing .pause-icon,
+.music-player.is-muted .muted-icon {
+    display: block;
+}
+
+.music-control:focus-visible {
+    outline: 2px solid #a8c4d3;
+    outline-offset: 3px;
 }
 
 /* Fleet Info */

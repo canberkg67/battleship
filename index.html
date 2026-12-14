@@ -19,11 +19,27 @@
 
         <main class="container">
             <h1>BATTLESHIP</h1>
-            <div class="music-player">
-                <audio controls loop>
+            <div class="music-player" role="group" aria-label="Music controls">
+                <audio loop>
                     <source src="./audio/suspense.mp3" type="audio/mpeg">
                     Your browser does not support the audio element.
                 </audio>
+                <button class="music-control" type="button" data-music-toggle aria-label="Play music" title="Play music" aria-pressed="false">
+                    <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"></path>
+                    </svg>
+                    <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 5h4v14H6zM14 5h4v14h-4z"></path>
+                    </svg>
+                </button>
+                <button class="music-control" type="button" data-music-mute aria-label="Mute music" title="Mute music" aria-pressed="false">
+                    <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 9v6h4l5 4V5L7 9H3zM16 8.5a5 5 0 0 1 0 7l1.5 1.5a7 7 0 0 0 0-10z"></path>
+                    </svg>
+                    <svg class="muted-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 9v6h4l5 4V5L7 9H3zM16 9l5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2"></path>
+                    </svg>
+                </button>
             </div>
 
             <div id="game-container">
