@@ -247,6 +247,13 @@ button:active {
     outline-offset: 3px;
 }
 
+.play-button {
+    display: block;
+    min-width: 100px;
+    margin: 0 auto 20px;
+    letter-spacing: 1.5px;
+}
+
 /* Fleet Info */
 
 .fleet-info {

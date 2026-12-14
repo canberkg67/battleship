@@ -1,8 +1,17 @@
 import { getRandomQuote } from './quotes.js';
 
-export function createIntroModal() {
+function playCannonShot(sound) {
+    sound.currentTime = 0;
+    sound.play().catch((error) => {
+        console.error('Cannon sound playback was blocked:', error);
+    });
+}
+
+export function createIntroModal(onStart) {
     const sound = new Audio('./audio/cannon-shot.mp3');
     const music = document.querySelector('.music-player audio');
+
+    playCannonShot(sound);
 
     const overlay = document.createElement('div');
     overlay.classList.add('intro-overlay');
@@ -30,7 +39,7 @@ export function createIntroModal() {
     startButton.textContent = 'START';
 
     startButton.addEventListener('click', () => {
-        sound.play();
+        playCannonShot(sound);
         music.volume = 0.5;
         setTimeout(() => {
             music.play().catch((error) => {
@@ -38,6 +47,7 @@ export function createIntroModal() {
             });
         }, 1000);
         overlay.remove();
+        onStart();
     });
 
     modal.appendChild(introImage);

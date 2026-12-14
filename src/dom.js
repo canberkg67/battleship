@@ -1,6 +1,7 @@
 import {
     createBoard,
-    createFleetInfo
+    createFleetInfo,
+    enableShipPlacement
 } from './boardView.js';
 import { createGameStatus } from './statusView.js';
 import { createIntroModal } from './modalView.js';
@@ -35,6 +36,10 @@ export function renderGame(game) {
     gameContainer.appendChild(player1Board);
     gameContainer.appendChild(player2Board);
 
-    const introModal = createIntroModal();
-    document.body.appendChild(introModal);
+    const playButton = document.getElementById('play-button');
+    playButton.addEventListener('click', () => {
+        const introModal = createIntroModal(enableShipPlacement);
+        document.body.appendChild(introModal);
+        playButton.remove();
+    }, { once: true });
 }

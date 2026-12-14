@@ -3,7 +3,11 @@ import { createShipSelector, createOrientationSelector } from './selectors.js';
 import { startBattle } from './statusView.js';
 import { createGameOverModal } from './modalView.js';
 
-let gamePhase = 'placement';
+let gamePhase = 'waiting';
+
+export function enableShipPlacement() {
+    gamePhase = 'placement';
+}
 
 function playGameOverSound(game, winner) {
     const music = document.querySelector('.music-player audio');
