@@ -70,6 +70,23 @@ body {
     padding: 0 16px 50px;
 }
 
+.footer {
+    padding: 16px;
+    text-align: center;
+}
+
+.footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #d9eaf2;
+}
+
+.footer img {
+    width: 32px;
+    height: 32px;
+}
+
 .board {
     display: grid;
     grid-template-columns: repeat(10, 1fr);
